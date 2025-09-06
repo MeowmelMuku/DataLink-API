@@ -1,0 +1,94 @@
+<!-- 页面容器 -->
+<view class="page-container">
+  <!-- 背景图片 -->
+  <image 
+    src="/assets/icons/bg.png" 
+    class="bg-image" 
+    mode="aspectFill"
+  ></image>
+  
+  <!-- 半透明遮罩层 -->
+  <view class="bg-overlay"></view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="header">
+    <text class="shop-name">{{shopInfo.name}}</text>
+    <image src="/assets/icons/bell.png" class="icon-bell"/>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="content">
+    <!-- 搜索框 -->
+    <view class="search-container">
+      <view class="search-box">
+        <image src="/assets/icons/search.png" bindtap="handleToSearch" class="icon-search"/>
+        <input 
+          placeholder="搜索菜品/套餐" 
+          placeholder-class="placeholder-style"
+          bindinput="gerKeyWord"
+          value="{{keyWord}}"
+        />
+      </view>
+    </view>
+
+    <!-- 单广告轮播区域 -->
+    <view class="ad-container">
+      <swiper 
+        autoplay 
+        circular 
+        interval="3000" 
+        duration="500"
+        display-multiple-items="1"
+        previous-margin="0"
+        next-margin="0"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{adList}}" wx:key="index">
+          <view class="ad-item">
+            <image src="{{item.image}}" mode="aspectFill" class="ad-image"/>
+            <view class="ad-overlay">
+              <text class="ad-title">{{item.title}}</text>
+              <text class="ad-description">{{item.description}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+      
+      <!-- 指示器 -->
+      <view class="ad-indicator">
+        <text wx:for="{{adList}}" wx:key="index" class="indicator-dot {{index === currentAdIndex ? 'active' : ''}}"></text>
+      </view>
+    </view>
+
+    <!-- 扫码功能入口 -->
+    <view class="scan-section" bindtap="scanCode">
+      <view class="scan-card">
+        <image src="/assets/icons/scan.png" class="icon-scan"/>
+        <text class="scan-text">扫一扫点餐</text>
+      </view>
+    </view>
+
+    <!-- 分类入口 -->
+    <view class="category-grid">
+      <view class="category-item"bindtap="special">
+      <image src="/assets/icons/hot.png" class="category-icon"/>
+      <text class="category-name">热销推荐</text>
+    </view>
+
+    <view class="category-item"bindtap="handleToCoupon">
+      <image src="/assets/icons/combo.png" class="category-icon"/>
+      <text class="category-name">优惠券</text>
+    </view>
+
+    <view class="category-item"bindtap="drink">
+      <image src="/assets/icons/drink.png" class="category-icon"/>
+      <text class="category-name">饮品系列</text>
+    </view>
+
+    <view class="category-item"bindtap="dessert">
+      <image src="/assets/icons/dessert1.png" class="category-icon"/>
+      <text class="category-name">点心甜品</text>
+    </view>
+    </view>
+  </view>
+</view>

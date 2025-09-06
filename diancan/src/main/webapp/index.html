@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>好再来后台</title>
+    <script src="layui/js/jquery-3.3.1.js"></script>
+    <link rel="stylesheet" href="layui/css/layui.css">
+    <style type="text/css">
+        body{           /* 解决页面上下左右会出现空白问题。让外框的外边距和内边距都为0 */
+            margin: 0;
+            padding: 0;
+        }
+        #iframePage{
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="layui-layout-body">
+    <div class="layui-layout layui-layout-admin">
+        <div class="layui-header">
+            <div class="layui-logo">好再来后台管理</div>
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item">
+                    <a href="javascript:;">
+                        <img src="layui/images/admin.png" class="layui-nav-img">
+                        <span id="adminName"></span>
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="javascript:;" id="changeInfo">修改资料</a></dd>
+                    </dl>
+                </li>
+                <li class="layui-nav-item"><a href="javascript:;" onclick="exitLogin()">退出</a></li>
+            </ul>
+        </div>
+
+        <div class="layui-side layui-bg-black">
+            <div class="layui-side-scroll">
+                <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
+                <ul class="layui-nav layui-nav-tree"  lay-filter="test">
+                    <li class="layui-nav-item layui-this">
+                        <a href="javascript:;" onclick="showAllFoods()">菜品管理</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;" onclick="showFoodCategory()">菜品类目管理</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;" onclick="showOrders()">订单管理</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;" onclick="showTables()">餐桌管理</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;" onclick="showComments()">用户评论</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;" onclick="showStatistics()">统计</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="layui-body" style="margin: 50px 20px;border: none;overflow: hidden">
+            <!-- 内容主体区域 -->
+            <iframe src="food/foodsIndex.html" id="iframePage"></iframe>
+        </div>
+
+
+    </div>
+</body>
+
+<div id="passwordVerifyDiv" style="display: none;text-align: center;
+    line-height: 140px;">
+    <label>输入您的密码：</label>
+    <div class="layui-input-inline">
+        <input type="password" name="passwordVerifyInput" id="passwordVerifyInput" class="layui-input">
+    </div>
+</div>
+
+<div id="updateInfoDiv" style="display: none; padding: 10px">
+    <form class="layui-form" autocomplete="off">
+        <div class="layui-form-item">
+            <label class="layui-form-label">用户名</label>
+            <div class="layui-input-inline">
+                <input type="text" name="changeUsernameInput" id="changeUsernameInput" lay-verify="required|username" lay-reqtext="用户名不能为空" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">密码</label>
+            <div class="layui-input-inline">
+                <input type="text" name="changePasswordInput" id="changePasswordInput" lay-verify="required|pass" lay-reqtext="密码不能为空" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">密保问题</label>
+            <div class="layui-input-inline">
+                <input type="text" name="changeSecurityQuestionInput" id="changeSecurityQuestionInput" lay-verify="required|security" lay-reqtext="密保问题不能为空" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">密保答案</label>
+            <div class="layui-input-inline">
+                <input type="text" name="changeSecurityAnswerInput" id="changeSecurityAnswerInput" lay-verify="required|security" lay-reqtext="密保答案不能为空" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button type="submit" class="layui-btn" lay-submit="" lay-filter="updateAdminSubmit">立即提交</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+            </div>
+        </div>
+    </form>
+</div>
+<script src="layui/layui.js"></script>
+<script src="layui/js/index.js"></script>
+</html>

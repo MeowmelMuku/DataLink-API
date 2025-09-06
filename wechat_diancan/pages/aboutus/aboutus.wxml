@@ -1,0 +1,77 @@
+<view class="page">
+  <!-- 顶部店家logo -->
+  <view class="header-container" style="height: 100rpx; display: block; box-sizing: border-box; width: 750rpx">
+    <navigator url="" class="weui-media-box weui-media-box_appmsg new_padd bc_green" hover-class="none" style="height: 100rpx; display: flex; box-sizing: border-box; left: -10rpx; top: -9rpx; position: relative; width: 731rpx">
+      <view class="weui-media-box__hd weui-media-box__hd_in-appmsg logo-box">
+        <image style="width: 77rpx; height: 81rpx; display: block; box-sizing: border-box; position: relative; left: 0rpx; top: 0rpx" class="weui-media-box__thumb bd_radius" src="/assets/icons/guoyan.png" />
+      </view>
+      <view class="weui-media-box__bd weui-media-box__bd_in-appmsg">
+        <view class="weui-media-box__title color_white">钓鱼台国宾馆：岁月沉淀的东方雅韵</view>
+      </view>
+    </navigator>
+  </view>
+  <view class="page">
+  <!-- 顶部店家logo (保持不变) -->
+  <view class="header-container">
+    <!-- 原有logo代码 -->
+  </view>
+
+  <view class="container">
+    <!-- 修改为使用picList数组 -->
+    <!-- 第一张图片与文字 -->
+    <view class="content-box">
+      <image src="{{picList[0]}}" mode="widthFix" class="content-image"/>
+      <view class="text-content">
+        <view class="title">钓鱼台国宾馆</view>
+        <view class="section">
+          <view class="section-title">【皇家园林】</view>
+          <view class="section-text">
+            碧波荡漾的玉渊潭畔，一片飞檐斗拱掩映在苍松翠柏之间——这里是中国外交的瑰丽客厅，钓鱼台国宾馆。八百年前金代帝王的垂钓之所，如今化作一座融汇古今的园林秘境，十八栋风格各异的别墅楼阁如明珠般散落在42万平方米的皇家园林中。。
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第二张图片与文字 -->
+    <view class="content-box">
+      <image src="{{picList[1]}}" mode="widthFix" class="content-image"/>
+      <view class="text-content">
+        <view class="section">
+          <view class="section-title">【中式美学】</view>
+          <view class="section-text">
+            漫步其间，芳菲苑的汉白玉拱门流转着盛唐气象，养源斋的鎏金彩画在阳光下熠熠生辉，太液池的碧波倒映着庑殿顶的优雅曲线，仿佛《韩熙载夜宴图》中的琼楼玉宇重现人间。每一处雕花窗棂都藏着工匠的匠心，每一方太湖石都诉说着"瘦皱漏透"的东方美学。当暮色降临，宫灯次第亮起，飞檐下的铜铃随风轻响，恍若听见历史长河中外交使节的环佩叮咚。
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第三张图片与文字 -->
+    <view class="content-box">
+      <image src="{{picList[2]}}" mode="widthFix" class="content-image"/>
+      <view class="text-content">
+        <view class="section">
+          <view class="section-title">【宫廷御膳】</view>
+          <view class="section-text">
+            这里的美食更是一部舌尖上的文明史诗。御府官府菜传人亲制的"黄焖鱼翅"，用三年陈火腿与老母鸡吊汤七日，金汤澄澈如琥珀，翅针晶莹似玉簪；"芙蓉鸡片"将鸡脯肉捶打成云絮状，在温油中绽放出雪霁晴空般的柔嫩；"荷香叫化鸡"以西湖六月鲜荷包裹，泥土中煨烤六小时，启封时带着《山家清供》记载的南宋遗韵。最是那"钓鱼台冰花酥"，千层酥皮如蝉翼透光，玫瑰馅料选用妙峰山凌晨采摘的重瓣蔷薇，一口咬下，仿佛听见瓷器中冰裂纹绽放的清脆声响。
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 第四张图片与文字 -->
+    <view class="content-box">
+      <image src="{{picList[3]}}" mode="widthFix" class="content-image"/>
+      <view class="text-content">
+        <view class="section">
+          <view class="section-title">【国宾体验
+        】</view>
+          <view class="section-text">
+            这里不仅是国家元首下榻的国宾居所，更是中华文明递给世界的一张烫金名片——在银杏叶飘落的庭院里，在青瓷茶盏的氤氲中，在满载四时风物的鎏金食盒间，演绎着"有朋自远方来"的千年礼韵。
+          </view>
+        </view>
+      </view>
+    </view>
+  
+  </view>
+</view>
+</view>

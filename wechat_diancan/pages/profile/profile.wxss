@@ -1,0 +1,177 @@
+  /* pages/user/user.wxss */
+  .container {
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* 背景图片样式 */
+  .bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  /* 半透明遮罩层 */
+  .bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 0;
+  }
+
+  /* 用户卡片 */
+  .user-card {
+    background: rgb(228, 227, 227);
+    padding: 30rpx;
+    margin: 30rpx;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.06);
+  }
+  
+  .user-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    margin-right: 30rpx;
+    float: left;
+  }
+  
+  .user-info {
+    overflow: hidden;
+  }
+  
+  .user-name {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20rpx;
+    display: block;
+  }
+  
+  .unlogin-info {
+    margin-bottom: 30rpx;
+  }
+  
+  .greeting {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #333;
+    display: block;
+  }
+  
+  .login-status {
+    font-size: 28rpx;
+    color: #999;
+    display: block;
+    margin-top: 10rpx;
+  }
+  
+  .user-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 30rpx 0;
+  }
+  
+  .stat-item {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .stat-label {
+    font-size: 28rpx;
+    color: #666;
+    display: block;
+    margin-bottom: 8rpx;
+  }
+  
+  .stat-value {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    display: block;
+  }
+  
+  /* 登录按钮 */
+  .login-btn {
+    background: #6dbd6d;
+    border-radius: 50rpx;
+    color: #fff;
+    padding: 20rpx 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32rpx;
+    margin-top: 20rpx;
+  }
+  
+  .wechat-icon {
+    width: 40rpx;
+    height: 40rpx;
+    margin-right: 15rpx;
+  }
+
+  /* 功能列表 */
+  .menu-list {
+    margin: 20rpx;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20rpx;
+    overflow: hidden;
+    box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 1;
+  }
+
+  .menu-item {
+    padding: 40rpx;
+    display: flex;
+    align-items: center;
+    border-bottom: 1rpx solid #fdfdfd;
+    transition: all 0.3s ease;
+  }
+
+  .menu-item:active {
+    background-color: rgba(249, 249, 249, 0.7);
+  }
+
+  .menu-item:last-child {
+    border-bottom: none;
+  }
+
+  .menu-icon {
+    width: 54rpx;
+    height: 54rpx;
+    margin-right: 20rpx;
+  }
+
+  .arrow-icon {
+    width: 32rpx;
+    height: 32rpx;
+    margin-left: auto;
+    opacity: 0.5;
+  }
+
+  /* 自定义客服按钮 */
+  .custom-service-btn {
+    position: fixed;
+    right: 40rpx;
+    bottom: 200rpx;
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.15);
+    background: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .custom-service-btn::after {
+    border: none;
+  }

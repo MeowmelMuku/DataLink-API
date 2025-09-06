@@ -1,0 +1,15 @@
+com\iwe3\hzl\controller\WxGetPic2.class
+com\iwe3\hzl\service\GetPic2Service.class
+com\iwe3\hzl\service\ShopService.class
+com\iwe3\hzl\dao\GetPic2Dao.class
+com\iwe3\hzl\service\ShopServiceImpl.class
+com\iwe3\hzl\controller\WxShopController.class
+com\iwe3\hzl\pojo\Shop.class
+com\iwe3\hzl\service\GetPic3ServiceImpl.class
+com\iwe3\hzl\pojo\Special.class
+com\iwe3\hzl\controller\WxGetPic3.class
+com\iwe3\hzl\service\GetPic2ServiceImpl.class
+com\iwe3\hzl\dao\ShopDao.class
+com\iwe3\hzl\pojo\Dessert.class
+com\iwe3\hzl\service\GetPic3Service.class
+com\iwe3\hzl\dao\GetPic3Dao.class

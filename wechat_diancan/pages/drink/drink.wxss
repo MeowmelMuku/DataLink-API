@@ -1,0 +1,364 @@
+/* 设置商家logo的样式 */
+@import '../../wxss/weui.wxss';
+@import '../../wxss/common.wxss';
+
+/** 基础样式 **/
+.page {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffdbb9;
+}
+
+/** 1. 顶部header **/
+.header-container {
+    width: 100%;
+    background-color: #caa555;
+    padding: 10rpx 20rpx;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.weui-media-box_appmsg {
+    display: flex;
+    align-items: center;
+}
+
+.logo-box {
+    width: 120rpx;
+    height: 120rpx;
+    margin-right: 20rpx;
+}
+
+.weui-media-box__thumb {
+    width: 100%;
+    height: 100%;
+}
+
+.color_white {
+    color: rgb(99, 68, 2);
+}
+
+/** 2. banner区域 **/
+.banner-wrapper {
+    width: 100%;
+    position: relative;
+}
+
+.banner-container {
+    width: 100%;
+    height: 350rpx;
+    position: relative;
+    overflow: hidden;
+}
+
+.top-banner {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 新增菜单标题样式 */
+.menu-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: rgb(240, 225, 207);
+    font-size: 32rpx;
+    font-weight: bold;
+    text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.3);
+    z-index: 1;
+    pointer-events: none; /* 防止遮挡点击事件 */
+}
+
+/* 调整原有菜单栏样式 */
+.banner-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80rpx;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10rpx);
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    /* 新增以下样式确保标题可见 */
+    justify-content: center;
+}
+
+/* 调整滚动菜单样式 */
+.menu-scroll {
+    width: 100%;
+    height: 100%;
+    white-space: nowrap;
+    line-height: 80rpx;
+    /* 新增padding避免文字被遮挡 */
+    padding: 0 120rpx;
+    box-sizing: border-box;
+}
+.menu-item {
+    display: inline-block;
+    color: rgb(221, 200, 155);
+    font-size: 28rpx;
+    padding: 0 30rpx;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.menu-item.active {
+    font-weight: bold;
+    color: #ffcc00;
+    transform: scale(1.05);
+}
+
+.menu-item:after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 25rpx;
+    height: 30rpx;
+    width: 1px;
+    background: rgba(255,255,255,0.3);
+}
+
+.menu-item:last-child:after {
+    display: none;
+}
+
+.menu-hot {
+    position: absolute;
+    top: 10rpx;
+    right: 10rpx;
+    font-size: 18rpx;
+    background: #ff4f4f;
+    color: rgb(238, 206, 171);
+    border-radius: 20rpx;
+    padding: 0 8rpx;
+    transform: scale(0.8);
+    line-height: 1.4;
+}
+
+.banner-placeholder {
+    height: 360rpx;
+    background: #f0d0a2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+/** 3. tab栏 **/
+.weui-tab {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.weui-navbar {
+    background-color: #ecda98;
+}
+
+.tab_style {
+    height: 80rpx;
+    line-height: 80rpx;
+}
+
+.weui-navbar__item {
+    position: relative;
+    padding: 0;
+}
+
+.weui-bar__item_on {
+    background: rgb(228, 189, 138);
+    color: #000;
+    font-weight: bold;
+}
+
+/** 4. 内容区 **/
+.content-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    padding-bottom: 80rpx;
+}
+
+/* 左侧分类 */
+.left-cont {
+    width: 0%;
+    background: rgb(235, 206, 179);
+    height: 100%;
+    overflow-y: auto;
+}
+
+.classify {
+    height: 76rpx;
+    line-height: 76rpx;
+    text-align: center;
+    border-bottom: 1px solid #d6a03c;
+    border-left: 6rpx solid rgb(247, 215, 126);
+    font-size: 28rpx;
+}
+
+.classify.active {
+    background-color: rgb(243, 205, 124);
+    border-left: 6rpx solid #ff6000;
+}
+
+/* 右侧商品列表 */
+/* 右侧商品列表 - 修改后样式 */
+/* 右侧商品列表修正版 */
+/* 保留原有样式，仅调整布局 */
+.content-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    padding-bottom: 80rpx;
+  }
+  
+  /* 移除左侧菜单样式 */
+  .left-cont {
+    display: none; /* 直接隐藏左侧菜单 */
+  }
+  
+  /* 右侧商品列表占满全宽 */
+  .right-cont {
+    width: 100% !important;
+    height: calc(100vh - 600rpx);
+    overflow-y: scroll;
+    padding: 20rpx;
+    background: #ebd3b4;
+  }
+  
+  /* 其他样式保持不变 */
+  .weui-panel__bd {
+    margin-bottom: 20rpx;
+    background: white;
+    border-radius: 16rpx;
+    padding: 20rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .img_box {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 8rpx;
+    overflow: hidden;
+    margin-right: 20rpx;
+  }
+  
+  .weui-media-box__thumb {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+.cai_title {
+    font-size: 32rpx;
+    color: #5c3d0e;
+    font-weight: bold;
+    margin-bottom: 12rpx;
+}
+
+.cai_desc {
+    font-size: 26rpx;
+    color: #7a5c3a;
+    margin-bottom: 12rpx;
+    line-height: 1.4;
+}
+
+/* 价格区域优化 */
+.price-stepper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15rpx;
+}
+
+.cai_price {
+    color: #e67e22;
+    font-weight: bold;
+    font-size: 36rpx;
+}
+
+.cai_price:before {
+    content: "";
+    font-size: 28rpx;
+}
+
+/* 库存样式调整 */
+.cai_desc:nth-of-type(2) {
+    color: #8a6d3b;
+    font-size: 24rpx;
+}
+
+/** 5. 底部购物车 **/
+.bottom_box {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80rpx;
+    background-color: #e7dbad;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+}
+
+.shop_cartBox {
+    width: 110rpx;
+    height: 110rpx;
+    background-color: #ff9600;
+    border-radius: 50%;
+    position: absolute;
+    left: 40rpx;
+    bottom: 60rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.shopCart_img {
+    width: 60rpx;
+    height: 60rpx;
+}
+
+.all_money {
+    flex: 1;
+    text-align: center;
+    padding-left: 150rpx;
+    font-size: 32rpx;
+}
+
+.choose_ok {
+    width: 25%;
+    height: 100%;
+    line-height: 80rpx;
+    text-align: center;
+    color: #fff;
+    background-color: #caa555;
+    font-size: 32rpx;
+}
+
+/** 其他样式 **/
+.bd_radius {
+    border-radius: 50%;
+}
+
+.mT {
+    padding: 10rpx 0;
+}
+
+.new_padd {
+    padding: 15rpx 30rpx;
+}
+
+.bc_green {
+    background-color: #caa555;
+}
+
+.bc_white {
+    background-color: #f8e9d5;
+}

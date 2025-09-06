@@ -1,0 +1,64 @@
+<view class="page">
+  <!-- 顶部店家信息 -->
+  <view class="header-container">
+    <view class="weui-media-box weui-media-box_appmsg new_padd bc_gold" hover-class="none">
+      <view class="weui-media-box__hd weui-media-box__hd_in-appmsg logo-box">
+        <image class="weui-media-box__thumb bd_radius" src="/assets/icons/guoyan.png" />
+      </view>
+      <view class="weui-media-box__bd weui-media-box__bd_in-appmsg">
+        <view class="weui-media-box__title color_imperial">钓鱼台国宾馆</view>
+        <view class="weui-media-box__desc">国宴风华 · 匠心传承</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文化展示区 -->
+  <view class="culture-banner">
+    <view class="culture-content">
+      <view class="culture-title">御膳精粹 · 文化之宴</view>
+      <view class="culture-desc">
+        精选宫廷御膳与地方珍馐--传世名菜--
+        每一道皆承载中华饮食文化精粹。
+      </view>
+      <view class="culture-divider"></view>
+      <view class="culture-feature">
+        <view class="feature-item">
+          <image class="feature-icon" src="/assets/icons/crown.png"></image>
+          <text>皇家园林用餐环境</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/assets/icons/chef-hat.png"></image>
+          <text>国宴级厨师团队</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 横向滑动菜品展示 -->
+  <view class="dish-swiper-container">
+    <view class="section-title">御膳推荐</view>
+    <scroll-view 
+      scroll-x 
+      class="dish-swiper"
+      scroll-with-animation
+      enable-flex
+      show-scrollbar="{{false}}"
+    >
+      <block wx:for="{{foodList}}" wx:key="fid">
+        <view class="dish-slide">
+          <image class="dish-image" src="{{item.imgPath}}" mode="aspectFill"></image>
+          <view class="dish-info">
+            <view class="dish-name">{{item.fname}}</view>
+            <view class="dish-desc">{{item.intro || '传承自宫廷御膳房秘方'}}</view>
+            <view class="dish-meta">
+   
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="footer"></view>
+</view>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>餐桌管理</title>
+    <link rel="stylesheet" href="../layui/css/layui.css" media="all">
+    <script src="../layui/js/jquery-3.3.1.js"></script>
+</head>
+<body>
+
+<div style="padding: 15px;width: 800px">
+    <div>
+        <a href="javascript:;" class="layui-btn" onclick="addNewTable()">新增餐桌</a>
+    </div>
+    <div>
+        <table id="tablesTable" lay-filter="tablesTableFilter"></table>
+    </div>
+</div>
+
+<script type="text/html" id="optionCell">
+    <a class="layui-btn layui-btn-sm" lay-event="update">修改编号</a>
+    <a class="layui-btn layui-btn-danger layui-btn-sm" lay-event="del">删除</a>
+</script>
+<script src="../layui/layui.js"></script>
+<script src="../layui/js/table/table.js"></script>
+</body>
+
+<div id="newTableIdDiv" style="display: none;text-align: center;
+    line-height: 140px;">
+    <label>输入新的餐桌编号：</label>
+    <div class="layui-input-inline">
+        <input type="text" name="tableIdInput" id="tableIdInput" class="layui-input">
+    </div>
+</div>
+</html>

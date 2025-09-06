@@ -1,0 +1,126 @@
+<view class="page">
+    <!-- 顶部店家logo -->
+    <view class="weui-panel__bd posi_fiexd">
+        <navigator url="" class="weui-media-box weui-media-box_appmsg new_padd  bc_green" hover-class="none">
+        <view class="weui-media-box__hd weui-media-box__hd_in-appmsg" style="width:120rpx;height:120rpx">
+            <image class="weui-media-box__thumb bd_radius" src="/assets/icons/guoyan.png"/>
+        </view>
+        <view class="weui-media-box__bd weui-media-box__bd_in-appmsg">
+            <view class="weui-media-box__title  color_white">钓鱼台点菜台</view>
+            <view class="weui-media-box__desc color_white" bindtap="handleToSearch">欢迎下单,搜索菜品请点击这里</view>
+        </view>
+        </navigator>
+    </view>
+
+    <!--tab  -->
+    <view class="weui-tab">
+        <!-- 今日菜单的文字内容 -->
+        <view class="weui-navbar tab_style" style="position:fixed;">
+            <block wx:for="{{tabs}}" wx:key="*this">
+                <view id="{{index}}" class="weui-navbar__item padd {{activeIndex == index ? 'weui-bar__item_on' : ''}}" bindtap="tabClick">
+                    <view class="weui-navbar__title">{{item}}</view>
+                </view>
+            </block>
+        </view>
+    </view>
+
+    <view>
+      <!--今日菜单  -->
+      <view class="weui-tab__content" hidden="{{activeIndex != 0}}">
+        <!--左侧栏  -->
+        <scroll-view scroll-y class="left-cont">
+          <block class="caixi" wx:key="id" wx:for="{{menu_list}}">
+            <view class="classify  {{curNav == index ? 'active' : ''}}" bindtap="changeRightMenu" data-id="{{index}}">{{item.name}}</view>
+          </block>
+        </scroll-view>
+        <!--右侧栏  -->
+        <scroll-view scroll-y class="right-cont">
+          <block wx:for="{{foodList}}" wx:key="">
+            <view class="weui-panel__bd mb_bottom">
+              <view class=" weui-media-box_appmsg bc_white mT" hover-class="none">
+                <view class="weui-media-box__hd  img_box ">
+
+                  <image class="weui-media-box__thumb img_box" src="{{item.icon}}" />
+                </view>
+                <view class="weui-media-box__bd weui-media-box__bd_in-appmsg">
+                  <view class="cai_title" data-index="{{index}}">{{item.name}}</view>
+                  <view class="cai_desc" wx:if="{{item.desc == ''}}">暂无介绍</view>
+                  <view class="cai_desc" wx:else>{{item.desc}}</view>
+                  <view class="cai_desc"> 库存：{{item.stock}} </view>
+                  <view class="price-stepper">
+                    <view class="cai_price" data-index="{{index}}">{{item.price}}</view>
+                    <view class="stepper">
+                      <!-- 减号 -->
+                      <view class="iconfont icon-minus2 fontP" hidden="{{item.quantity<=0}}" bindtap="minusCount" data-id="{{item.id}}" data-index="{{index}}"></view>
+                      <!-- 数量 -->
+                      <view class="value" hidden="{{item.quantity<=0}}" data-id="{{item.id}}" data-num="{{item.quantity}}">{{item.quantity}}</view>
+                      <!-- 加号 -->
+                      <view class="iconfont icon-plus1 fontP" data-id="{{item.id}}" hidden="{{item.quantity>=item.stock}}" data-index="{{index}}" bindtap="addCount"></view>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </block>
+        </scroll-view>
+        <!--底部 -->
+<view class="bottom_box">
+  <view class="shop_cartBox" bindtap="pullupMenu" style="position: relative; left: 28rpx; top: -11rpx">
+    <image class="shopCart_img" src="/assets/icons/shopCart.png" style="position: absolute; left: 0rpx; top: 0rpx"></image>
+    <!-- 购物车数量角标 -->
+    <view class="cart-badge" wx:if="{{totalCount > 0}}">{{totalCount}}</view>
+  </view>
+  <view class="all_money">总计：{{totalPrice}}元，{{totalCount}}件</view>
+  <view class="choose_ok bc_green" bindtap="handleToOrder">选定</view>
+</view>
+
+<!-- 上拉面板 -->
+<view class="slide-panel {{showPanel ? 'show' : ''}}">
+  <view class="panel-header">
+    <text>已选商品：{{totalCount}}件</text>
+    <image src="/assets/icons/search.png"  bindtap="ShowMenu" class="icon-search"/>
+    <text class="close-btn" >搜索已点菜品</text>
+    <text class="close-btn" bindtap="pulldownMenu">×</text>
+  </view>
+  <view class="weui-panel__bd">
+      <view class="weui-media-box weui-media-box_small-appmsg">
+        <view class="weui-cells weui-cells_in-small-appmsg">
+          <navigator url="" wx:for="{{cartList}}" class="weui-cell weui-cell_access weui_orderBox" hover-class="weui-cell_active">
+            <view class="weui-cell__hd">
+            </view>
+            <view class="weui-cell__bd weui-cell_primary">
+              <view>{{item.name}}</view>
+            </view>
+            <view class="weui-cell__ft order_price">x{{item.quantity}}，￥{{item.price}}</view>
+          </navigator>
+        </view>
+      </view>
+    </view>
+</view>
+
+      </view>   
+    </view>
+    <!-- 搜索弹窗 -->
+<view wx:if="{{isShowSearch}}" class="comment-mask">
+    <view class="comment-popup">
+      <view class="popup-header">
+        <text>搜索关键词</text>
+      </view>
+
+      <!-- 评价内容输入 -->
+      <textarea 
+        class="comment-input"
+        placeholder="请输入你想要搜索的关键词"
+        placeholder-class="placeholder-style"
+        value=""
+        maxlength="200"
+        bindinput="getKeyWord"
+      ></textarea>
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button class="cancel-btn" bindtap="cancelSearch">取消</button>
+        <button class="submit-btn" bindtap="submitSearch">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

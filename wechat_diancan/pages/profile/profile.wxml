@@ -1,0 +1,102 @@
+<!-- pages/user/user.wxml -->
+<view class="container">
+  <!-- 背景图片 -->
+  <image 
+    src="/assets/icons/bg.png" 
+    class="bg-image" 
+    mode="aspectFill"
+  ></image>
+  
+  <!-- 半透明遮罩层 -->
+  <view class="bg-overlay"></view>
+  
+  <!-- 用户信息卡片 -->
+  <view class="user-card" style="position: relative; left: 0rpx; top: -152rpx; width: 650rpx; display: block; box-sizing: border-box">
+    <block wx:if="{{isLogin}}">
+      <image src="{{userInfo.avatarUrl}}" class="user-avatar"/>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <view class="user-stats">
+          <view class="stat-item">
+            <text class="stat-label">余额</text>
+            <text class="stat-value">¥{{balance}}</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">积分</text>
+            <text class="stat-value">{{points}}</text>
+          </view>
+
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="unlogin-info">
+        <text class="greeting">Hi, 朋友</text>
+        <text class="login-status">未登录</text>
+      </view>
+      <view class="user-stats">
+        <view class="stat-item">
+          <text class="stat-label">余额</text>
+          <text class="stat-value">0.00</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">积分</text>
+          <text class="stat-value">0</text>
+        </view>
+
+      </view>
+      <button bindtap="login" class="login-btn" open-type="getUserInfo">
+        <image src="/assets/icons/wechat.png" class="wechat-icon"/>
+        <text>微信一键登录</text>
+      </button>
+    </block>
+  </view>
+
+  <!-- 功能入口列表 -->
+  <view class="menu-list" style="top:-150rpx">
+    <navigator class="menu-item" bindtap="handleToPhone"style="width: 650rpx; display: flex; box-sizing: border-box">
+      <image src="/assets/icons/service.png" class="menu-icon"/>
+      <text>联系客服</text>
+      <image src="/assets/icons/arrow.png" class="arrow-icon"/>
+    </navigator>
+    
+    <navigator class="menu-item" bindtap="handleToComment">
+      <image src="/assets/icons/comment.png" class="menu-icon"/>
+      <text>我的评论</text>
+      <image src="/assets/icons/arrow.png" class="arrow-icon"/>
+    </navigator>
+
+    <view class="menu-item"  bindtap="handleToRecharge">
+      <image src="/assets/icons/wallet.png" class="menu-icon"/>
+      <text>钱包充值</text>
+      <image src="/assets/icons/arrow.png" class="arrow-icon"/>
+    </view>
+
+    <view class="menu-item" bindtap="handleToCoupon">
+      <image src="/assets/icons/mycoupon.png" class="menu-icon"/>
+      <text>我的优惠券</text>
+      <image src="/assets/icons/arrow.png" class="arrow-icon"/>
+    </view>
+
+    <view class="menu-item" bindtap="handleToShop">
+      <image src="/assets/icons/mark.png" class="menu-icon"/>
+      <text>积分商城</text>
+      <image src="/assets/icons/arrow.png" class="arrow-icon"/>
+    </view>
+
+    <view class="menu-item" bindtap="aboutus">
+      <image src="/assets/icons/help.png" class="menu-icon"/>
+      <text>关于我们</text>
+      <image src="/assets/icons/arrow.png" class="arrow-icon"/>
+    </view>
+
+  </view>
+
+  <!-- 联系客服按钮 -->
+  <contact-button style="position: fixed; left: 616rpx; top: 1194rpx" 
+    type="default-dark" 
+    size="40" 
+    session-from="weapp"
+    class="custom-service-btn"
+  />
+</view>

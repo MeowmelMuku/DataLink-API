@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>订单管理</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <script src="../layui/js/jquery-3.3.1.js"></script>
+    <script src="../layui/js/echarts/echarts.min.js"></script>
+    <link rel="stylesheet" href="../layui/css/layui.css" media="all">
+</head>
+<body>
+
+<div class="layui-tab">
+    <ul class="layui-tab-title">
+        <li class="layui-this">销售统计</li>
+        <li>营收统计</li>
+        <li>餐桌使用统计</li>
+    </ul>
+    <div class="layui-tab-content">
+        <div class="layui-tab-item layui-show">
+            <div class="layui-form-inline">
+                <label class="layui-form-label" style="padding: 25px 10px">统计时间：</label>
+                <div class="layui-input-inline">
+                    <input type="text" id="sales_start_time" name="sales_start_time" autocomplete="off" placeholder="请输入开始时间" class="layui-input" readonly="readonly">
+                </div> -
+                <div class="layui-input-inline">
+                    <input type="text" id="sales_end_time" name="sales_end_time" autocomplete="off" placeholder="请输入结束时间" class="layui-input" readonly="readonly">
+                </div>
+                <button class="layui-btn" style="position: relative;top: 1px;left: -3px;border-radius: unset;" onclick="sales_searchDate()">搜索</button>
+            </div>
+            <div id="sales_statistics" style="width: 600px;height:400px;"></div>
+        </div>
+        <div class="layui-tab-item">
+            <div style="float: left">
+                <div class="layui-form-item">
+                    <label class="layui-form-label">统计单位：</label>
+                    <div class="layui-input-block" id="dateUnitDiv" style="line-height: 40px">
+                        <input name="dateUnit" value="日" type="radio" checked="checked"/>日
+                        <input name="dateUnit" value="月" type="radio" />月
+                    </div>
+                </div>
+            </div>
+            <div style="float: left">
+                <div class="layui-form-item">
+                    <label class="layui-form-label">统计范围：</label>
+                    <div style="float: left">
+                        <input type="text" id="revenue_start_time" name="revenue_start_time" autocomplete="off" placeholder="请输入开始时间" class="layui-input" readonly="readonly">
+                    </div>
+                    <div style="float: left">-</div>
+                    <div style="float: left">
+                        <input type="text" id="revenue_end_time" name="revenue_end_time" autocomplete="off" placeholder="请输入结束时间" class="layui-input" readonly="readonly">
+                    </div>
+                    <button class="layui-btn" style="position: relative;top: 1px;left: -3px;border-radius: unset;" onclick="revenue_searchDate()">搜索</button>
+                </div>
+            </div>
+            <div id="revenue_statistics" style="clear:both;width: 600px;height:400px;"></div>
+        </div>
+        <div class="layui-tab-item">
+            <div class="layui-form-inline">
+                <label class="layui-form-label" style="padding: 25px 10px">统计时间：</label>
+                <div class="layui-input-inline">
+                    <input type="text" id="table_start_time" name="table_start_time" autocomplete="off" placeholder="请输入开始时间" class="layui-input" readonly="readonly">
+                </div> -
+                <div class="layui-input-inline">
+                    <input type="text" id="table_end_time" name="table_end_time" autocomplete="off" placeholder="请输入结束时间" class="layui-input" readonly="readonly">
+                </div>
+                <button class="layui-btn" style="position: relative;top: 1px;left: -3px;border-radius: unset;" onclick="table_searchDate()">搜索</button>
+            </div>
+            <div id="table_statistics" style="width: 600px;height:400px;"></div>
+        </div>
+    </div>
+</div>
+<script src="../layui/layui.js"></script>
+<script src="../layui/js/statistics/statistics.js"></script>
+</body>
+</html>

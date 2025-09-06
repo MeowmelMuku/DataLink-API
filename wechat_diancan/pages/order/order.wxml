@@ -1,0 +1,199 @@
+<!-- pages/order/order.wxml -->
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="navbar fixed-top" wx:if="{{isLogin}}">
+    <view wx:for="{{navbar}}" class="item {{currentIndex==index ? 'active' : ''}}" wx:key="unique">
+      <text bindtap="changeOrderStatus" data-idx="{{index}}">{{item}}</text>
+    </view>
+  </view>
+  
+  <!-- 订单列表 -->
+  <view wx:if="{{orderList.length>0&&isLogin}}">
+    <view class='order-card' wx:for="{{orderList}}" wx:key="index">
+      <!-- 订单头部 -->
+      <view class='order-header'>
+        <view class='order-id'>
+          <text class='label'>订单编号：</text>
+          <text class='value'>{{item.orderId}}</text>
+        </view>
+        <view class='status-badge status-{{item.status}}'>
+          {{getStatusText(item.status)}}
+        </view>
+      </view>
+      
+      <!-- 订单内容 -->
+      <view class='order-content'>
+        <view class='table-info'>
+          <image src='/assets/icons/table.png' class='table-icon'></image>
+          <text>{{item.tableId}}号桌</text>
+        </view>
+        
+        <view class='foods-list'>
+          <view class='food-item' wx:for="{{item.orderDetailList}}" wx:key="foods" wx:for-item="foods">
+            <image class='food-img' src='{{foods.foodIcon}}' mode='aspectFill'></image>
+            <view class='food-info'>
+              <text class='food-name'>{{foods.foodName}}</text>
+              <text class='food-quantity'>x{{foods.foodQuantity}}</text>
+            </view>
+            <text class='food-price'>¥{{foods.price}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 订单底部 -->
+      <view class='order-footer'>
+        <text class='total-price'>合计：<text class='price'>¥{{item.totalPrice}}</text></text>
+        
+        <view class='actions'>
+          <view wx:if="{{item.status!=2}}">
+            <button 
+              wx:if="{{item.status==0}}" 
+              class='action-btn cancel' 
+              data-orderId='{{item.orderId}}' 
+              bindtap='cancleOrder'
+            >
+              取消订单
+            </button>
+            <button 
+              wx:if="{{item.status==0}}" 
+              class='action-btn pay' 
+              data-orderId='{{item.orderId}}' 
+              data-totalPrice="{{item.totalPrice}}" 
+              bindtap='clickGoPay'
+            >
+              去支付
+            </button>
+            <button 
+              wx:if="{{item.status==3}}" 
+              class='action-btn comment' 
+              data-item='{{item}}' 
+              bindtap='goComment'
+            >
+              去评价
+            </button>
+            <button 
+              wx:if="{{item.status==4}}" 
+              class='action-btn view-comment' 
+              data-orderId='{{item.orderId}}' 
+              bindtap='checkComment'
+            >
+              查看评价
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:if="{{orderList.length==0 && isLogin}}" class='empty-state'>
+    <image src='/assets/icons/empty-order.png' class='empty-icon'></image>
+    <text class='empty-text'>暂无订单记录</text>
+    <text class='empty-hint'>快去下单品尝美食吧~</text>
+  </view>
+  
+  <!-- 未登录提示 -->
+  <view wx:if="{{!isLogin}}" class='login-prompt'>
+    <text class='prompt-text'>请先登录查看订单</text>
+    <button class='login-btn' bindtap="navigateToLogin">立即登录</button>
+  </view>
+  
+  <!-- 评价弹窗 - 使用fixed定位确保始终在屏幕中央 -->
+  <view wx:if="{{isShowComment}}" class="comment-mask">
+    <view class="comment-popup">
+      <view class="popup-header">
+        <text>评价订单</text>
+        <image src='/assets/icons/close.png' class='close-icon' bindtap="cancelComment"></image>
+      </view>
+      
+      <view class="popup-content">
+        <textarea 
+          class="comment-input"
+          placeholder="请输入您的评价（至少10个字）"
+          placeholder-class="placeholder-style"
+          value="{{commentText}}"
+          maxlength="200"
+          bindinput="getComment"
+        ></textarea>
+        
+        <view class="rating-section">
+          <text class="rating-label">评分：</text>
+          <view class="star-rating">
+            <block wx:for="{{5}}" wx:key="index">
+              <image 
+                src="{{index < rating ? '/assets/icons/star-full.png' : '/assets/icons/star-empty.png'}}"
+                class="star-icon"
+                bindtap="setRating"
+                data-rating="{{index + 1}}"
+              />
+            </block>
+          </view>
+          <text class="rating-value">{{rating}}.0分</text>
+        </view>
+      </view>
+      
+      <view class="action-buttons">
+        <button class="cancel-btn" bindtap="cancelComment">取消</button>
+        <button class="submit-btn" bindtap="submitComment">提交评价</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 支付弹窗 -->
+  <view hidden="{{maskFlag}}">
+    <view class="modal-mask" bindtap="closePayWay"></view>
+    <view class="payment-popup">
+      <view class="popup-header">
+        <text>选择支付方式</text>
+        <image src='/assets/icons/close.png' class='close-icon' bindtap="closePayWay"></image>
+      </view>
+      
+      <scroll-view scroll-y class="payment-options">
+        <block wx:for="{{payWayList}}" wx:key="index">
+          <view class="payment-option" data-id="{{item.value}}" bindtap="submitOrder">
+            <image src="/assets/icons/{{item.icon}}.png" class="option-icon"></image>
+            <view class="option-info">
+              <text class="option-name">{{item.name}}</text>
+              <text class="option-desc">{{item.desc}}</text>
+            </view>
+            <text class="option-amount">¥{{totalPrice}}</text>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <!-- 查看评价弹窗 - 使用fixed定位确保始终在屏幕中央 -->
+  <view class='comment-view' hidden='{{!isCheckComment}}'>
+    <view class='comment-mask' bindtap='checkComment'></view>
+    <view class='comment-view-popup'>
+      <view class='popup-header'>
+        <text>订单评价</text>
+        <image src='/assets/icons/close.png' class='close-icon' bindtap="cancelCheckComment"></image>
+      </view>
+      
+      <view class='comment-content'>
+        <view class='rating-display'>
+          <block wx:for="{{5}}" wx:key="index">
+            <image 
+              src="{{index < rating ? '/assets/icons/star-full.png' : '/assets/icons/star-empty.png'}}"
+              class="star-icon"
+            />
+          </block>
+          <text class="rating-value">{{rating}}.0</text>
+        </view>
+        
+        <textarea 
+          class='comment-text' 
+          value="{{comment}}" 
+          disabled
+          placeholder="该订单暂无评价"
+        ></textarea>
+      </view>
+      
+      <view class='popup-actions'>
+        <button class='edit-btn' bindtap='submitComment'>编辑评价</button>
+      </view>
+    </view>
+  </view>
+</view>

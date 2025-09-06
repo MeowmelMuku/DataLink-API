@@ -1,0 +1,34 @@
+<view class="container">
+  <!-- 用户积分信息 -->
+  <view class="points-card" style="width: 700rpx; display: block; box-sizing: border-box">
+    <view class="points-label">我的积分</view>
+    <view class="points-value">{{points}}</view>
+    <view class="points-history">查看积分记录 ></view>
+  </view>
+  
+  <!-- 商品列表 -->
+  <view class="section-title" style="width: 300rpx; display: block; box-sizing: border-box; position: relative; left: -200rpx; top: -0rpx">可兑换商品</view>
+  <scroll-view scroll-y class="product-list">
+    <block wx:for="{{products}}" wx:key="id">
+      <view class="product-card {{selectedProduct === item.id ? 'active' : ''}}">
+        <image src="{{item.image}}" class="product-image"></image>
+        <view class="product-info">
+          <view class="product-name" style="position: relative; left: 20rpx; top: 30rpx">{{item.name}}</view>
+          <view class="product-points" style="position: relative; left: -34rpx; top: 28rpx; width: 220rpx; display: flex; box-sizing: border-box">
+            <image src="/icons/point.png" class="point-icon"></image>
+            {{item.prices}}积分
+          </view>
+          <view class="product-stock" style="height: 42rpx; display: block; box-sizing: border-box; position: relative; left: 239rpx; top: 14rpx">库存: {{item.stock}}件</view>
+        </view>
+        <button 
+          class="exchange-btn {{userPoints < item.points || item.stock <= 0 ? 'disabled' : ''}}" 
+          bindtap="exchangeProduct" 
+          data-id="{{item.id}}"
+          disabled="{{userPoints < item.points || item.stock <= 0}}"
+        >
+          {{userPoints < item.points ? '积分不足' : item.stock <= 0 ? '已售罄' : '立即兑换'}}
+        </button>
+      </view>
+    </block>
+  </scroll-view>
+</view>

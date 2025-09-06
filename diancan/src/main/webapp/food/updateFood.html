@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>查看所有菜品</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <script src="../layui/js/jquery-3.3.1.js"></script>
+    <script src="../layui/layui.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="../layui/css/layui.css" media="all">
+</head>
+<body>
+<div style="width: 100%; text-align: center">
+    <form class="layui-form" action="">
+        <div class="layui-form-item">
+            <label class="layui-form-label">编号</label>
+            <div class="layui-input-block">
+                <input type="text" id="updateFId" name="updateFId" required  lay-verify="required"  autocomplete="off" class="layui-input" readonly>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">菜名</label>
+            <div class="layui-input-block">
+                <input type="text" id="updateFName" name="updateFName" required  lay-verify="required" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item" style="position: relative;">
+            <label class="layui-form-label">
+                <button type="button"
+                        class="layui-btn layui-btn-primary layui-btn-sm"
+                        onclick="showUpdateImgDiv()">
+                    点击更换图片
+                </button>
+            </label>
+            <div class="layui-input-block" style="width: 400px;height: 200px">
+                <img id="foodImg" style="width: 100%; height: 100%; vertical-align: middle;" />
+            </div>
+        </div>
+        <div class="layui-form-item" id="updateImgDiv" style="display: none">
+            <label class="layui-form-label">请输入图片新地址</label>
+            <div class="layui-input-block">
+                <input type="text" id="updateImg" onblur="showImg()" name="updateImg" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">类别</label>
+            <div class="layui-input-block">
+                <select name="updateFKind" id="updateFKind" lay-verify="required">
+                </select>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">单价</label>
+            <div class="layui-input-block">
+                <input type="text" id="updateFPrice" name="updateFPrice" required  lay-verify="required"  autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">存储量</label>
+            <div class="layui-input-block">
+                <input type="text" id="updateFStorage" name="updateFStorage" required  lay-verify="required" autocomplete="off" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item layui-form-text">
+            <label class="layui-form-label">介绍</label>
+            <div class="layui-input-block">
+                <textarea name="updateFIntro" id="updateFIntro" class="layui-textarea"></textarea>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button class="layui-btn" lay-submit lay-filter="formDemo">确认修改</button>
+                <a href="foodIndex.html" class="layui-btn layui-btn-primary">取消修改</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+</body>
+<script src="../layui/js/food/updateFood.js"></script>
+</html>

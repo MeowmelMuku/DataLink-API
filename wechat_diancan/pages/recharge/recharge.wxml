@@ -1,0 +1,27 @@
+<view class="recharge-container">
+
+  <!-- 背景图片 -->
+  <image 
+    src="/assets/icons/bg.png" 
+    class="bg-image" 
+    mode="aspectFill"
+  ></image>
+  
+  <!-- 半透明遮罩层 -->
+  <view class="bg-overlay"></view>
+  
+  <view class="amount-list">
+    <block wx:for="{{amounts}}" wx:key="index">
+      <view 
+        class="amount-item {{selectedIndex === index ? 'active' : ''}}"
+        bindtap="selectAmount"
+        data-index="{{index}}">
+
+        <text>¥{{item}}</text>
+
+      </view>
+    </block>
+  </view>
+
+  <button class="recharge-btn" bindtap="rechargeBalance" style="position: relative; top: 590rpx; height: 120rpx; display: block; box-sizing: border-box; width: 600rpx">立即充值</button>
+</view>
